@@ -1,0 +1,1753 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LinkGrab — YouTube Video &amp; MP3 Downloader (Bulk MP4/MP3)</title>
+<meta name="description" content="Download YouTube videos as MP4 or MP3 in bulk — free, no sign-up. Paste one or many links, pick 1080p video or 320 kbps audio, and save everything as a ZIP.">
+<meta name="keywords" content="youtube video downloader, youtube to mp3, youtube mp3 downloader, download youtube videos, bulk video downloader, youtube downloader online, mp4 downloader, free youtube downloader">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="LinkGrab">
+<meta name="theme-color" content="#070912">
+
+<!-- SEO: replace https://linkgrab.example with your real domain everywhere before publishing
+     (also in robots.txt, sitemap.xml and the JSON-LD block at the bottom of this file). -->
+<link rel="canonical" href="https://linkgrab.example/">
+
+<!-- Favicons -->
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+
+<!-- Open Graph (Facebook, WhatsApp, LinkedIn, Discord, Telegram) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LinkGrab">
+<meta property="og:title" content="LinkGrab — YouTube Video &amp; MP3 Downloader (Bulk MP4/MP3)">
+<meta property="og:description" content="Download YouTube videos as MP4 or MP3 in bulk — free, no sign-up. Paste one or many links, pick 1080p video or 320 kbps audio, and save everything as a ZIP.">
+<meta property="og:url" content="https://linkgrab.example/">
+<meta property="og:image" content="https://linkgrab.example/assets/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LinkGrab — YouTube Video and MP3 Downloader: bulk MP4 and MP3 downloads with 1080p video and 320 kbps audio">
+<meta property="og:locale" content="en_US">
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LinkGrab — YouTube Video &amp; MP3 Downloader (Bulk MP4/MP3)">
+<meta name="twitter:description" content="Paste one or many YouTube links, choose MP4 (up to 1080p) or MP3 (up to 320 kbps), and download everything as a ZIP. Free, no sign-up.">
+<meta name="twitter:image" content="https://linkgrab.example/assets/og-image.png">
+<meta name="twitter:image:alt" content="LinkGrab — YouTube Video & MP3 Downloader">
+<script>
+  // Apply the saved theme before paint so there is no flash of the wrong theme.
+  try {
+    if (localStorage.getItem("linkgrab-theme") === "light") document.documentElement.dataset.theme = "light";
+  } catch (e) {}
+</script>
+<style>
+  /* ========================================================================
+     THEME TOKENS
+     ======================================================================== */
+  :root {
+    color-scheme: dark;
+
+    --bg: #070912;
+    --glow-1: rgba(124, 92, 255, 0.42);
+    --glow-2: rgba(34, 211, 238, 0.26);
+    --glow-3: rgba(244, 114, 182, 0.22);
+    --grid-line: rgba(255, 255, 255, 0.035);
+
+    --text: #f2f5fc;
+    --text-soft: #cbd3e6;
+    --muted: #98a1b8;
+    --faint: #818aa3;
+    --accent-text: #a99dff;
+
+    /* Glass surfaces */
+    --glass: linear-gradient(145deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.03));
+    --glass-strong: linear-gradient(145deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.045));
+    --glass-border: rgba(255, 255, 255, 0.13);
+    --glass-border-strong: rgba(255, 255, 255, 0.24);
+    --glass-highlight: rgba(255, 255, 255, 0.26);
+    --glass-inner: rgba(255, 255, 255, 0.045);
+    --glass-inset: rgba(0, 0, 0, 0.24);
+    --edge: linear-gradient(135deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 28%, rgba(255, 255, 255, 0) 72%, rgba(255, 255, 255, 0.22));
+    --shadow: 0 26px 70px rgba(0, 0, 0, 0.5), 0 2px 10px rgba(0, 0, 0, 0.3);
+
+    /* Form fields */
+    --field-bg: rgba(4, 6, 14, 0.42);
+    --field-border: rgba(255, 255, 255, 0.1);
+    --field-inset: rgba(0, 0, 0, 0.28);
+    --option-bg: #141a2c;
+    --focus-border: rgba(139, 124, 255, 0.85);
+    --focus-ring: rgba(124, 92, 255, 0.22);
+
+    /* Accents */
+    --accent1: #8b7cff;
+    --accent2: #2dd4ff;
+    --accent3: #f472b6;
+    --accent-glow: rgba(108, 92, 255, 0.45);
+    --on-accent: #ffffff;
+
+    /* Status colors */
+    --ok: #34d399;
+    --ok-soft: rgba(52, 211, 153, 0.14);
+    --ok-text: #6ee7b7;
+    --warn: #fbbf24;
+    --warn-soft: rgba(251, 191, 36, 0.13);
+    --warn-border: rgba(251, 191, 36, 0.28);
+    --warn-text: #fcd34d;
+    --err: #f87171;
+    --err-soft: rgba(248, 113, 113, 0.12);
+    --err-border: rgba(248, 113, 113, 0.32);
+    --err-text: #fca5a5;
+    --info-soft: rgba(56, 189, 248, 0.13);
+    --info-text: #7dd3fc;
+    --violet-soft: rgba(139, 92, 246, 0.16);
+    --violet-text: #c4b5fd;
+
+    --track: rgba(255, 255, 255, 0.09);
+    --noise-opacity: 0.05;
+  }
+
+  [data-theme="light"] {
+    color-scheme: light;
+
+    --bg: #edf0fb;
+    --glow-1: rgba(124, 92, 255, 0.32);
+    --glow-2: rgba(34, 211, 238, 0.3);
+    --glow-3: rgba(244, 114, 182, 0.24);
+    --grid-line: rgba(22, 28, 60, 0.05);
+
+    --text: #141a2d;
+    --text-soft: #333c58;
+    --muted: #4e5876;
+    --faint: #5f6a88;
+    --accent-text: #4b37d1;
+
+    --glass: linear-gradient(145deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.4));
+    --glass-strong: linear-gradient(145deg, rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.56));
+    --glass-border: rgba(255, 255, 255, 0.78);
+    --glass-border-strong: rgba(255, 255, 255, 0.98);
+    --glass-highlight: rgba(255, 255, 255, 0.95);
+    --glass-inner: rgba(255, 255, 255, 0.52);
+    --glass-inset: rgba(22, 28, 60, 0.055);
+    --edge: linear-gradient(135deg, rgba(255, 255, 255, 1), rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, 0) 70%, rgba(255, 255, 255, 0.7));
+    --shadow: 0 24px 60px rgba(46, 56, 110, 0.16), 0 2px 8px rgba(46, 56, 110, 0.08);
+
+    --field-bg: rgba(255, 255, 255, 0.58);
+    --field-border: rgba(40, 50, 90, 0.14);
+    --field-inset: rgba(22, 28, 60, 0.06);
+    --option-bg: #ffffff;
+    --focus-border: rgba(106, 85, 255, 0.8);
+    --focus-ring: rgba(106, 85, 255, 0.18);
+
+    --accent1: #6a55ff;
+    --accent2: #0ea5e9;
+    --accent3: #ec4899;
+    --accent-glow: rgba(106, 85, 255, 0.32);
+    --on-accent: #ffffff;
+
+    --ok: #059669;
+    --ok-soft: rgba(16, 185, 129, 0.13);
+    --ok-text: #047857;
+    --warn: #d97706;
+    --warn-soft: rgba(245, 158, 11, 0.14);
+    --warn-border: rgba(217, 119, 6, 0.28);
+    --warn-text: #b45309;
+    --err: #ef4444;
+    --err-soft: rgba(239, 68, 68, 0.1);
+    --err-border: rgba(239, 68, 68, 0.26);
+    --err-text: #b91c1c;
+    --info-soft: rgba(14, 165, 233, 0.12);
+    --info-text: #0369a1;
+    --violet-soft: rgba(124, 58, 237, 0.1);
+    --violet-text: #5b21b6;
+
+    --track: rgba(25, 32, 64, 0.09);
+    --noise-opacity: 0.035;
+  }
+
+  /* ========================================================================
+     BASE + BACKGROUND
+     ======================================================================== */
+  * { box-sizing: border-box; }
+
+  html, body { margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    position: relative;
+    min-height: 100vh;
+    overflow-x: hidden;
+    color: var(--text);
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.35s ease, color 0.35s ease;
+  }
+
+  /* Faint grid behind everything */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 56px 56px;
+    -webkit-mask-image: radial-gradient(ellipse 85% 60% at 50% 18%, #000 25%, transparent 78%);
+    mask-image: radial-gradient(ellipse 85% 60% at 50% 18%, #000 25%, transparent 78%);
+  }
+
+  /* Fine grain on top for a frosted-glass feel */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    opacity: var(--noise-opacity);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+  }
+
+  .aurora {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(95px);
+    will-change: transform;
+    transition: background 0.5s ease;
+  }
+
+  .b1 { width: 540px; height: 540px; left: -150px; top: -170px; background: var(--glow-1); animation: drift1 18s ease-in-out infinite alternate; }
+  .b2 { width: 480px; height: 480px; right: -150px; top: -100px; background: var(--glow-2); animation: drift2 22s ease-in-out infinite alternate; }
+  .b3 { width: 500px; height: 500px; left: 18%; bottom: -240px; background: var(--glow-3); animation: drift3 26s ease-in-out infinite alternate; }
+  .b4 { width: 320px; height: 320px; right: 10%; bottom: 6%; background: var(--glow-2); opacity: 0.55; animation: drift1 20s ease-in-out infinite alternate-reverse; }
+
+  @keyframes drift1 { to { transform: translate(80px, 60px) scale(1.12); } }
+  @keyframes drift2 { to { transform: translate(-70px, 90px) scale(1.08); } }
+  @keyframes drift3 { to { transform: translate(60px, -70px) scale(1.15); } }
+
+  main {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 48px 20px 44px;
+  }
+
+  .hidden { display: none !important; }
+
+  /* ========================================================================
+     HEADER
+     ======================================================================== */
+  header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+
+  .logo {
+    width: 56px;
+    height: 56px;
+    flex: none;
+    display: grid;
+    place-items: center;
+    border-radius: 18px;
+    background: linear-gradient(140deg, var(--accent1), var(--accent2) 55%, var(--accent3));
+    box-shadow:
+      0 12px 34px var(--accent-glow),
+      inset 0 1px 0 rgba(255, 255, 255, 0.55),
+      inset 0 -2px 8px rgba(0, 0, 0, 0.2);
+  }
+
+  .logo svg { width: 27px; height: 27px; }
+
+  .titles { min-width: 0; }
+
+  h1 {
+    margin: 0;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    color: var(--text);
+    background: linear-gradient(110deg, var(--text) 15%, var(--accent1) 58%, var(--accent2) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .tagline {
+    margin: 5px 0 0;
+    color: var(--muted);
+    font-size: 14.5px;
+    line-height: 1.45;
+  }
+
+  .theme-toggle {
+    margin-left: auto;
+    flex: none;
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    border-radius: 15px;
+    cursor: pointer;
+    color: var(--text);
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    box-shadow: inset 0 1px 0 var(--glass-highlight), 0 10px 26px rgba(0, 0, 0, 0.18);
+    transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+  }
+
+  .theme-toggle:hover { transform: translateY(-2px); border-color: var(--glass-border-strong); }
+  .theme-toggle:active { transform: translateY(0) scale(0.96); }
+  .theme-toggle:focus-visible { outline: none; box-shadow: 0 0 0 4px var(--focus-ring), inset 0 1px 0 var(--glass-highlight); }
+  .theme-toggle svg { width: 20px; height: 20px; }
+
+  .theme-toggle .icon-sun { display: block; }
+  .theme-toggle .icon-moon { display: none; }
+  [data-theme="light"] .theme-toggle .icon-sun { display: none; }
+  [data-theme="light"] .theme-toggle .icon-moon { display: block; }
+
+  /* ========================================================================
+     GLASS CARDS
+     ======================================================================== */
+  .card {
+    position: relative;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 26px;
+    padding: 26px;
+    backdrop-filter: blur(28px) saturate(165%);
+    -webkit-backdrop-filter: blur(28px) saturate(165%);
+    box-shadow: var(--shadow), inset 0 1px 0 var(--glass-highlight);
+    transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+  }
+
+  /* Thin specular edge around each glass panel */
+  .card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: var(--edge);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    opacity: 0.75;
+    pointer-events: none;
+  }
+
+  .card + .card { margin-top: 22px; }
+
+  .label {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+
+  .hint {
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+    font-size: 12.5px;
+    color: var(--faint);
+  }
+
+  /* ========================================================================
+     FORM FIELDS
+     ======================================================================== */
+  textarea {
+    display: block;
+    width: 100%;
+    min-height: 138px;
+    resize: vertical;
+    padding: 15px 17px;
+    border-radius: 16px;
+    border: 1px solid var(--field-border);
+    background: var(--field-bg);
+    color: var(--text);
+    font: inherit;
+    font-size: 14.5px;
+    line-height: 1.6;
+    outline: none;
+    box-shadow: inset 0 2px 10px var(--field-inset), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.35s ease;
+    scrollbar-width: thin;
+    scrollbar-color: var(--glass-border-strong) transparent;
+  }
+
+  textarea::placeholder { color: var(--faint); }
+
+  textarea:focus {
+    border-color: var(--focus-border);
+    box-shadow: 0 0 0 4px var(--focus-ring), inset 0 2px 10px var(--field-inset);
+  }
+
+  .row { display: flex; align-items: center; gap: 12px; }
+  .between { justify-content: space-between; }
+  .wrap { flex-wrap: wrap; }
+
+  .muted { color: var(--muted); font-size: 13.5px; }
+  .small { font-size: 12.5px; }
+
+  .counter-row { margin-top: 12px; }
+
+  .options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-top: 22px;
+  }
+
+  /* Segmented glass control */
+  .segmented {
+    display: inline-flex;
+    width: 100%;
+    padding: 4px;
+    gap: 4px;
+    border-radius: 14px;
+    background: var(--glass-inset);
+    border: 1px solid var(--glass-border);
+    box-shadow: inset 0 2px 8px var(--field-inset);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .segmented button {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 9px 14px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--muted);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease, transform 0.15s ease;
+  }
+
+  .segmented button svg { width: 16px; height: 16px; }
+  .segmented button:hover { color: var(--text); }
+  .segmented button:active { transform: scale(0.97); }
+
+  .segmented button.active {
+    color: var(--on-accent);
+    background: linear-gradient(135deg, var(--accent1), var(--accent2));
+    box-shadow: 0 6px 18px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  }
+
+  .select-wrap { position: relative; }
+
+  select {
+    width: 100%;
+    padding: 11px 40px 11px 15px;
+    border-radius: 14px;
+    border: 1px solid var(--field-border);
+    background: var(--field-bg);
+    color: var(--text);
+    font: inherit;
+    font-size: 14px;
+    line-height: 1.4;
+    outline: none;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    box-shadow: inset 0 2px 8px var(--field-inset);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.35s ease;
+  }
+
+  select:focus {
+    border-color: var(--focus-border);
+    box-shadow: 0 0 0 4px var(--focus-ring), inset 0 2px 8px var(--field-inset);
+  }
+
+  select option { background: var(--option-bg); color: var(--text); }
+
+  .select-wrap .chev {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 16px;
+    height: 16px;
+    color: var(--muted);
+    pointer-events: none;
+  }
+
+  /* ========================================================================
+     BUTTONS
+     ======================================================================== */
+  button, .btn { font: inherit; }
+
+  .primary {
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    width: 100%;
+    margin-top: 24px;
+    padding: 15px 22px;
+    border: 0;
+    border-radius: 16px;
+    background: linear-gradient(135deg, var(--accent1), var(--accent2) 58%, var(--accent3));
+    color: var(--on-accent);
+    font-size: 15.5px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow:
+      0 12px 32px var(--accent-glow),
+      inset 0 1px 0 rgba(255, 255, 255, 0.45),
+      inset 0 -2px 6px rgba(0, 0, 0, 0.14);
+    transition: transform 0.18s ease, box-shadow 0.25s ease, opacity 0.2s ease, filter 0.25s ease;
+  }
+
+  /* Light sweep on hover */
+  .primary::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -70%;
+    width: 42%;
+    height: 100%;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.38), transparent);
+    transform: skewX(-20deg);
+    transition: left 0.65s ease;
+    pointer-events: none;
+  }
+
+  .primary svg { width: 18px; height: 18px; position: relative; z-index: 1; }
+  .primary { z-index: 0; }
+
+  .primary:hover:not(:disabled) {
+    transform: translateY(-2px);
+    filter: saturate(1.08) brightness(1.04);
+    box-shadow:
+      0 16px 38px var(--accent-glow),
+      inset 0 1px 0 rgba(255, 255, 255, 0.5),
+      inset 0 -2px 6px rgba(0, 0, 0, 0.14);
+  }
+
+  .primary:hover:not(:disabled)::after { left: 130%; }
+  .primary:active:not(:disabled) { transform: translateY(0) scale(0.995); }
+  .primary:focus-visible { outline: none; box-shadow: 0 0 0 4px var(--focus-ring), 0 12px 32px var(--accent-glow); }
+  .primary:disabled { opacity: 0.6; cursor: wait; }
+
+  .ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 9px 15px;
+    border-radius: 12px;
+    border: 1px solid var(--glass-border);
+    background: var(--glass-inner);
+    color: var(--text);
+    font-size: 13.5px;
+    font-weight: 500;
+    cursor: pointer;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: inset 0 1px 0 var(--glass-highlight);
+    transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+  }
+
+  .ghost:hover { background: var(--glass-strong); border-color: var(--glass-border-strong); transform: translateY(-1px); }
+  .ghost:active { transform: translateY(0); }
+  .ghost:focus-visible { outline: none; box-shadow: 0 0 0 4px var(--focus-ring), inset 0 1px 0 var(--glass-highlight); }
+
+  /* ========================================================================
+     MESSAGES
+     ======================================================================== */
+  .error {
+    margin: 14px 0 0;
+    padding: 11px 15px;
+    border-radius: 13px;
+    background: var(--err-soft);
+    border: 1px solid var(--err-border);
+    color: var(--err-text);
+    font-size: 13.5px;
+    line-height: 1.5;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  .notice {
+    margin: 14px 0 0;
+    padding: 11px 15px;
+    border-radius: 13px;
+    background: var(--warn-soft);
+    border: 1px solid var(--warn-border);
+    color: var(--warn-text);
+    font-size: 13px;
+    line-height: 1.5;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  /* ========================================================================
+     JOB CARD
+     ======================================================================== */
+  .job-head { margin-bottom: 16px; gap: 10px; }
+
+  .job-head h2, .job-head .job-title { margin: 0; font-size: 21px; font-weight: 700; letter-spacing: -0.015em; }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    background: var(--glass-inner);
+    border: 1px solid var(--glass-border);
+    color: var(--muted);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: inset 0 1px 0 var(--glass-highlight);
+  }
+
+  .badge::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+    box-shadow: 0 0 10px currentColor;
+  }
+
+  .badge.running, .badge.queued { background: var(--info-soft); color: var(--info-text); }
+  .badge.running::before, .badge.queued::before { animation: pulse 1.4s ease-in-out infinite; }
+  .badge.done { background: var(--ok-soft); color: var(--ok-text); }
+  .badge.warn { background: var(--warn-soft); color: var(--warn-text); }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.35; transform: scale(0.8); }
+  }
+
+  .progress {
+    height: 7px;
+    border-radius: 999px;
+    background: var(--track);
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+  }
+
+  .progress.big { height: 10px; margin: 6px 0 9px; }
+
+  .progress .bar {
+    height: 100%;
+    width: 0;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--accent1), var(--accent2), var(--accent3), var(--accent1));
+    background-size: 200% 100%;
+    box-shadow: 0 0 14px var(--accent-glow);
+    transition: width 0.3s ease;
+    animation: shimmer 2.6s linear infinite;
+  }
+
+  .progress .bar.ok { background: linear-gradient(90deg, #10b981, #34d399); box-shadow: 0 0 12px rgba(52, 211, 153, 0.4); animation: none; }
+  .progress .bar.err { background: linear-gradient(90deg, #ef4444, #f87171); box-shadow: 0 0 12px rgba(248, 113, 113, 0.35); animation: none; }
+
+  @keyframes shimmer { to { background-position: -200% 0; } }
+
+  .items {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 18px;
+  }
+
+  .item {
+    padding: 13px 15px;
+    border-radius: 16px;
+    background: var(--glass-inner);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: inset 0 1px 0 var(--glass-highlight);
+    transition: background 0.3s ease, border-color 0.3s ease;
+  }
+
+  .item-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    min-width: 0;
+  }
+
+  .item .num {
+    flex: none;
+    width: 25px;
+    height: 25px;
+    display: grid;
+    place-items: center;
+    border-radius: 9px;
+    background: var(--glass-strong);
+    border: 1px solid var(--glass-border);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .item .name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  .item .state {
+    flex: none;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .item .state.downloading { color: var(--info-text); }
+  .item .state.processing { color: var(--violet-text); }
+  .item .state.done { color: var(--ok-text); }
+  .item .state.error { color: var(--err-text); }
+
+  .item-bottom {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 9px;
+  }
+
+  .item-error {
+    color: var(--err-text);
+    font-size: 12.5px;
+    line-height: 1.5;
+    word-break: break-word;
+  }
+
+  .dl {
+    flex: none;
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: var(--info-soft);
+    border: 1px solid transparent;
+    color: var(--info-text);
+    font-size: 12.5px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
+  }
+
+  .dl:hover { transform: translateY(-1px); border-color: var(--glass-border-strong); }
+  .dl:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--focus-ring); }
+
+  .actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+  }
+
+  .actions .primary { margin-top: 0; width: auto; flex: 1; padding: 13px 18px; font-size: 14.5px; border-radius: 15px; }
+  .actions .ghost { flex: none; padding: 12px 18px; border-radius: 15px; }
+
+  /* ========================================================================
+     SEO / CONTENT SECTIONS (how-to, features, FAQ)
+     ======================================================================== */
+  .kicker {
+    margin: 0 0 2px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent-text);
+  }
+
+  .info { padding: 30px 28px; }
+
+  .eyebrow {
+    margin: 0 0 10px;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent-text);
+  }
+
+  .info h2 {
+    margin: 0 0 12px;
+    font-size: 25px;
+    letter-spacing: -0.022em;
+    line-height: 1.25;
+  }
+
+  .info h3 {
+    margin: 28px 0 13px;
+    font-size: 18px;
+    letter-spacing: -0.012em;
+  }
+
+  .lead {
+    color: var(--text-soft);
+    font-size: 15px;
+    line-height: 1.72;
+  }
+
+  .lead strong { color: var(--text); font-weight: 650; }
+
+  .chips {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 18px 0 0;
+    padding: 0;
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 13px;
+    border-radius: 999px;
+    background: var(--glass-inner);
+    border: 1px solid var(--glass-border);
+    color: var(--text-soft);
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1.2;
+    box-shadow: inset 0 1px 0 var(--glass-highlight);
+  }
+
+  .chip svg { width: 16px; height: 16px; flex: none; }
+
+  .chip-yt {
+    background: rgba(255, 0, 51, 0.14);
+    border-color: rgba(255, 0, 51, 0.34);
+    color: #ff8095;
+  }
+
+  [data-theme="light"] .chip-yt {
+    background: rgba(255, 0, 51, 0.08);
+    border-color: rgba(255, 0, 51, 0.26);
+    color: #cf0029;
+  }
+
+  .steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+  }
+
+  .steps li {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    padding: 13px 15px;
+    border-radius: 16px;
+    background: var(--glass-inner);
+    border: 1px solid var(--glass-border);
+    box-shadow: inset 0 1px 0 var(--glass-highlight);
+    color: var(--text-soft);
+    font-size: 14px;
+    line-height: 1.62;
+  }
+
+  .steps li strong { color: var(--text); font-weight: 650; }
+
+  .step-num {
+    flex: none;
+    width: 27px;
+    height: 27px;
+    margin-top: 1px;
+    display: grid;
+    place-items: center;
+    border-radius: 9px;
+    background: linear-gradient(135deg, var(--accent1), var(--accent2));
+    color: var(--on-accent);
+    font-size: 13px;
+    font-weight: 800;
+    box-shadow: 0 5px 14px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  }
+
+  .feature-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .feature {
+    position: relative;
+    padding: 16px 17px;
+    border-radius: 18px;
+    background: var(--glass-inner);
+    border: 1px solid var(--glass-border);
+    box-shadow: inset 0 1px 0 var(--glass-highlight);
+    transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+  }
+
+  .feature:hover {
+    transform: translateY(-2px);
+    border-color: var(--glass-border-strong);
+    background: var(--glass-strong);
+  }
+
+  .feature h4 {
+    margin: 0 0 6px;
+    font-size: 15px;
+    letter-spacing: -0.005em;
+    color: var(--text);
+  }
+
+  .feature p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13.5px;
+    line-height: 1.66;
+  }
+
+  .faq {
+    display: grid;
+    gap: 9px;
+    margin-top: 4px;
+  }
+
+  .faq details {
+    border-radius: 15px;
+    border: 1px solid var(--glass-border);
+    background: var(--glass-inner);
+    box-shadow: inset 0 1px 0 var(--glass-highlight);
+    overflow: hidden;
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+
+  .faq details[open] {
+    background: var(--glass-strong);
+    border-color: var(--glass-border-strong);
+  }
+
+  .faq summary {
+    position: relative;
+    list-style: none;
+    cursor: pointer;
+    padding: 14px 46px 14px 17px;
+    color: var(--text);
+    font-size: 14.5px;
+    font-weight: 600;
+    line-height: 1.45;
+  }
+
+  .faq summary::-webkit-details-marker { display: none; }
+
+  .faq summary::after {
+    content: "+";
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 24px;
+    height: 24px;
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+    background: var(--glass-strong);
+    border: 1px solid var(--glass-border);
+    color: var(--muted);
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1;
+    transition: color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .faq details[open] summary::after { content: "−"; color: var(--text); }
+  .faq summary:hover::after { border-color: var(--glass-border-strong); color: var(--text); }
+  .faq summary:focus-visible { outline: none; box-shadow: inset 0 0 0 3px var(--focus-ring); border-radius: 15px; }
+
+  .faq details p {
+    margin: 0;
+    padding: 0 17px 16px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .disclaimer {
+    margin: 20px 0 0;
+    padding-top: 16px;
+    border-top: 1px solid var(--glass-border);
+    color: var(--faint);
+    font-size: 12.5px;
+    line-height: 1.65;
+  }
+
+  /* ========================================================================
+     FOOTER
+     ======================================================================== */
+  footer {
+    margin-top: 28px;
+    text-align: center;
+    color: var(--faint);
+    font-size: 12.5px;
+    line-height: 1.65;
+  }
+
+  footer p { margin: 9px 0 0; }
+
+  .footer-nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .footer-nav a {
+    color: var(--muted);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .footer-nav a:hover { color: var(--text); text-decoration: underline; }
+  .footer-nav span { color: var(--faint); }
+
+  /* ========================================================================
+     RESPONSIVE + MOTION
+     ======================================================================== */
+  @media (max-width: 560px) {
+    main { padding-top: 32px; }
+    header { gap: 12px; }
+    .logo { width: 48px; height: 48px; border-radius: 15px; }
+    .logo svg { width: 23px; height: 23px; }
+    .theme-toggle { width: 42px; height: 42px; border-radius: 13px; }
+    h1 { font-size: 21px; letter-spacing: -0.02em; }
+    .tagline { font-size: 13px; }
+    .card { padding: 18px; border-radius: 20px; }
+    .card + .card { margin-top: 16px; }
+    .options { grid-template-columns: 1fr; gap: 14px; }
+    .actions { flex-direction: column; }
+    .actions .ghost { width: 100%; }
+    .info { padding: 22px 18px; }
+    .info h2 { font-size: 21px; }
+    .info h3 { font-size: 16.5px; margin-top: 24px; }
+    .feature-grid { grid-template-columns: 1fr; }
+    .lead { font-size: 14.5px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .blob, .progress .bar, .badge::before { animation: none; }
+    .primary, .ghost, .theme-toggle, .dl { transition: none; }
+  }
+</style>
+
+<!-- Structured data: WebSite, WebApplication, HowTo and FAQPage (rich results / sitelinks) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://linkgrab.example/#website",
+      "url": "https://linkgrab.example/",
+      "name": "LinkGrab",
+      "description": "Free YouTube video and MP3 downloader for single links and bulk downloads.",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://linkgrab.example/#webapp",
+      "name": "LinkGrab — YouTube Video & MP3 Downloader",
+      "url": "https://linkgrab.example/",
+      "description": "Download YouTube videos as MP4 or MP3 in bulk. Paste one or many links, choose 1080p video or 320 kbps audio, and save the finished files as a ZIP.",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Any (modern web browser)",
+      "browserRequirements": "Requires JavaScript and HTML5",
+      "isAccessibleForFree": true,
+      "inLanguage": "en",
+      "featureList": [
+        "Bulk video downloads (up to 25 links per job)",
+        "YouTube to MP3 conversion at 320, 192 or 128 kbps",
+        "MP4 video downloads in Best, 1080p, 720p, 480p and 360p quality",
+        "Download all finished files as a single ZIP archive",
+        "No sign-up, account or software install required",
+        "Works with YouTube and 1000+ other sites via yt-dlp"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://linkgrab.example/#howto",
+      "name": "How to download YouTube videos to MP4 or MP3",
+      "description": "Download one or many YouTube videos as MP4 video or MP3 audio with LinkGrab.",
+      "totalTime": "PT1M",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Paste the YouTube link(s)",
+          "text": "Copy a video URL and paste it into the Links box — add up to 25 links, one per line, for a bulk download."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Choose MP4 or MP3",
+          "text": "Pick MP4 with Best, 1080p, 720p, 480p or 360p quality for video, or MP3 with 320, 192 or 128 kbps for audio."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Click Start download",
+          "text": "LinkGrab fetches each video, merges video with audio or converts it to MP3, and shows live progress for every link."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Save your files",
+          "text": "Download each finished file individually or grab the whole batch as one ZIP archive."
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://linkgrab.example/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I download YouTube videos as MP3?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Paste the YouTube link into the Links box above, switch the format from MP4 to MP3, choose 320, 192 or 128 kbps and press Start download. LinkGrab extracts the audio and converts it to MP3 for you."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I download multiple YouTube videos at once?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Paste up to 25 links — one per line — and start one job. Every link is downloaded in turn, and when the job finishes you can download all files together as a ZIP archive. Playlist links only download the first video, so paste individual video links."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is LinkGrab free and does it need an account?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. LinkGrab is free, needs no account or registration, and requires no software install. Open the page in any modern browser and paste a link."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What video quality and audio formats are supported?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For video you can download MP4 in Best available, 1080p, 720p, 480p or 360p quality. For audio you can save MP3 at 320, 192 or 128 kbps."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which sites work besides YouTube?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "LinkGrab uses the open-source yt-dlp downloader, which supports YouTube and more than a thousand other sites. Some platforms change their rules or require a sign-in, so an individual link may not always work."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long are my downloaded files stored?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Files are kept in a temporary folder only so you can download them. They are removed automatically after about two hours, and a server restart clears them immediately."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="aurora" aria-hidden="true">
+  <span class="blob b1"></span>
+  <span class="blob b2"></span>
+  <span class="blob b3"></span>
+  <span class="blob b4"></span>
+</div>
+
+<main>
+  <header>
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3v13"/>
+        <path d="m7 12 5 5 5-5"/>
+        <path d="M5 21h14"/>
+      </svg>
+    </div>
+    <div class="titles">
+      <p class="kicker">LinkGrab</p>
+      <h1>YouTube Video &amp; MP3 Downloader</h1>
+      <p class="tagline">Paste your links, pick MP4 or MP3, and download one or a whole batch — free, no sign-up.</p>
+    </div>
+    <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to light theme" title="Toggle theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/>
+        <path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+      </svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/>
+      </svg>
+    </button>
+  </header>
+
+  <section class="card">
+    <label class="label" for="urls">Links <span class="hint">one per line</span></label>
+    <textarea id="urls" spellcheck="false" placeholder="https://example.com/video-1&#10;https://example.com/video-2&#10;https://example.com/video-3"></textarea>
+
+    <div class="row between counter-row">
+      <span id="urlCount" class="muted small">0 links</span>
+      <button id="pasteBtn" class="ghost" type="button">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>
+        Paste from clipboard
+      </button>
+    </div>
+
+    <div class="options">
+      <div>
+        <div class="label">Format</div>
+        <div class="segmented" id="formatGroup" role="group" aria-label="Output format">
+          <button type="button" data-format="mp4" class="active">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="14" height="14" rx="2"/><path d="m22 8-6 4 6 4V8Z"/></svg>
+            MP4
+          </button>
+          <button type="button" data-format="mp3">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+            MP3
+          </button>
+        </div>
+      </div>
+      <div>
+        <label class="label" for="quality">Quality</label>
+        <div class="select-wrap">
+          <select id="quality"></select>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <button id="startBtn" class="primary" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13"/><path d="m7 12 5 5 5-5"/><path d="M5 21h14"/></svg>
+      Start download
+    </button>
+
+    <p id="formError" class="error hidden" role="alert"></p>
+    <p id="ffmpegWarn" class="notice hidden">ffmpeg was not detected on the backend — MP3 conversion and video merging won't work. Install ffmpeg and restart the server.</p>
+  </section>
+
+  <section id="jobCard" class="card hidden" aria-live="polite">
+    <div class="row between job-head">
+      <div id="jobTitle" class="job-title">Starting…</div>
+      <span id="jobBadge" class="badge running">working</span>
+    </div>
+
+    <div class="progress big"><div id="overallBar" class="bar"></div></div>
+    <div class="row between muted small">
+      <span id="overallText">0 / 0 processed</span>
+      <span id="overallPct">0%</span>
+    </div>
+
+    <div id="items" class="items"></div>
+
+    <div class="actions">
+      <a id="zipBtn" class="primary hidden" href="#">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+        Download all as ZIP
+      </a>
+      <button id="newBtn" class="ghost" type="button">Start new job</button>
+    </div>
+  </section>
+
+  <section class="card info" id="about" aria-labelledby="about-heading">
+    <p class="eyebrow">Free · Fast · No sign-up</p>
+    <h2 id="about-heading">YouTube Video &amp; MP3 Downloader</h2>
+    <p class="lead">
+      LinkGrab lets you download <strong>YouTube videos as MP4</strong> or convert <strong>YouTube to MP3</strong> — one link at a time or a whole batch. Paste your links, choose the quality, and save every file in a single ZIP. It works with YouTube and 1,000+ other sites, right in your browser.
+    </p>
+
+    <ul class="chips" aria-label="Highlights">
+      <li class="chip chip-yt">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.2 3.6-6.2 3.6Z"/></svg>
+        YouTube &amp; 1000+ sites
+      </li>
+      <li class="chip">MP4 up to 4K</li>
+      <li class="chip">MP3 up to 320 kbps</li>
+      <li class="chip">Bulk downloads + ZIP</li>
+      <li class="chip">100% free</li>
+    </ul>
+
+    <h3 id="how-to-download">How to download YouTube videos to MP4 or MP3</h3>
+    <ol class="steps">
+      <li>
+        <span class="step-num" aria-hidden="true">1</span>
+        <div><strong>Paste the YouTube link(s).</strong> Copy a video URL and paste it into the Links box — add up to 25 links, one per line, for a bulk download.</div>
+      </li>
+      <li>
+        <span class="step-num" aria-hidden="true">2</span>
+        <div><strong>Choose MP4 or MP3.</strong> Pick MP4 with Best, 1080p, 720p, 480p or 360p quality for video, or MP3 with 320, 192 or 128 kbps for audio.</div>
+      </li>
+      <li>
+        <span class="step-num" aria-hidden="true">3</span>
+        <div><strong>Click “Start download”.</strong> LinkGrab fetches each video, merges video with audio or converts it to MP3, and shows live progress for every link.</div>
+      </li>
+      <li>
+        <span class="step-num" aria-hidden="true">4</span>
+        <div><strong>Save your files.</strong> Download each finished file individually or grab the whole batch as one ZIP archive.</div>
+      </li>
+    </ol>
+
+    <h3 id="features">Why use LinkGrab?</h3>
+    <div class="feature-grid">
+      <article class="feature">
+        <h4>Bulk YouTube downloader</h4>
+        <p>Paste up to 25 links in a single job and let the queue do the work. When it finishes, download everything at once as a ZIP archive.</p>
+      </article>
+      <article class="feature">
+        <h4>YouTube to MP3, up to 320 kbps</h4>
+        <p>Extract audio from YouTube videos and save it as MP3 at 320, 192 or 128 kbps, with title metadata embedded automatically.</p>
+      </article>
+      <article class="feature">
+        <h4>HD MP4 video</h4>
+        <p>Choose “Best available” for the highest resolution, or cap it at 1080p, 720p, 480p or 360p. Video and audio are merged into a standard MP4 that plays anywhere.</p>
+      </article>
+      <article class="feature">
+        <h4>Free, private, no install</h4>
+        <p>No account, no browser extension and no software to install — it runs in any modern browser, and finished files are deleted from the server automatically.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="card info" id="faq" aria-labelledby="faq-heading">
+    <p class="eyebrow">Answers</p>
+    <h2 id="faq-heading">Frequently asked questions</h2>
+    <div class="faq">
+      <details open>
+        <summary>How do I download YouTube videos as MP3?</summary>
+        <p>Paste the YouTube link into the Links box above, switch the format from MP4 to MP3, choose 320, 192 or 128 kbps and press Start download. LinkGrab extracts the audio and converts it to MP3 for you.</p>
+      </details>
+      <details>
+        <summary>Can I download multiple YouTube videos at once?</summary>
+        <p>Yes. Paste up to 25 links — one per line — and start one job. Every link is downloaded in turn, and when the job finishes you can download all files together as a ZIP archive. Playlist links only download the first video, so paste individual video links.</p>
+      </details>
+      <details>
+        <summary>Is LinkGrab free and does it need an account?</summary>
+        <p>Yes. LinkGrab is free, needs no account or registration, and requires no software install. Open the page in any modern browser and paste a link.</p>
+      </details>
+      <details>
+        <summary>What video quality and audio formats are supported?</summary>
+        <p>For video you can download MP4 in Best available, 1080p, 720p, 480p or 360p quality. For audio you can save MP3 at 320, 192 or 128 kbps.</p>
+      </details>
+      <details>
+        <summary>Which sites work besides YouTube?</summary>
+        <p>LinkGrab uses the open-source yt-dlp downloader, which supports YouTube and more than a thousand other sites. Some platforms change their rules or require a sign-in, so an individual link may not always work.</p>
+      </details>
+      <details>
+        <summary>How long are my downloaded files stored?</summary>
+        <p>Files are kept in a temporary folder only so you can download them. They are removed automatically after about two hours, and a server restart clears them immediately.</p>
+      </details>
+    </div>
+    <p class="disclaimer">LinkGrab is an independent tool and is not affiliated with, endorsed by or sponsored by YouTube or Google LLC. Only download videos you own or have permission to save, and respect copyright and each platform’s terms of service.</p>
+  </section>
+
+  <footer>
+    <nav class="footer-nav" aria-label="Page sections">
+      <a href="#how-to-download">How it works</a>
+      <span aria-hidden="true">·</span>
+      <a href="#features">Features</a>
+      <span aria-hidden="true">·</span>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <p>© 2026 LinkGrab — YouTube Video &amp; MP3 Downloader. Only download content you own or have permission to download.<br>Files are stored temporarily on the server and are removed automatically.</p>
+  </footer>
+</main>
+
+<script>
+  // ==========================================================================
+  // CONNECTION SETTING
+  // If you host this page on the same server as the backend, leave this empty.
+  // If you host the frontend somewhere else (e.g. Netlify), set your backend
+  // URL here, for example:  const API_BASE = "https://my-linkgrab.onrender.com";
+  // ==========================================================================
+  const API_BASE = "";
+
+  const MAX_URLS = 25;
+  const THEME_KEY = "linkgrab-theme";
+
+  const QUALITIES = {
+    mp4: [["best", "Best available"], ["1080", "1080p"], ["720", "720p"], ["480", "480p"], ["360", "360p"]],
+    mp3: [["320", "320 kbps"], ["192", "192 kbps"], ["128", "128 kbps"]],
+  };
+  const DEFAULT_QUALITY = { mp4: "best", mp3: "192" };
+  const STATUS_LABELS = {
+    pending: "waiting",
+    downloading: "downloading",
+    processing: "converting…",
+    done: "done",
+    error: "failed",
+  };
+
+  let selectedFormat = "mp4";
+  let currentJobId = null;
+  let pollTimer = null;
+  let pollFails = 0;
+  const itemEls = new Map();
+
+  const $ = (id) => document.getElementById(id);
+  const urlInput = $("urls");
+  const qualitySelect = $("quality");
+  const startBtn = $("startBtn");
+  const themeToggle = $("themeToggle");
+
+  // ---------- theme ----------
+  function applyTheme(theme) {
+    const next = theme === "light" ? "light" : "dark";
+    if (next === "light") {
+      document.documentElement.dataset.theme = "light";
+    } else {
+      delete document.documentElement.dataset.theme;
+    }
+    try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+    themeToggle.setAttribute("aria-label", next === "light" ? "Switch to dark theme" : "Switch to light theme");
+  }
+
+  themeToggle.addEventListener("click", () => {
+    const current = document.documentElement.dataset.theme === "light" ? "light" : "dark";
+    applyTheme(current === "light" ? "dark" : "light");
+  });
+
+  applyTheme(document.documentElement.dataset.theme === "light" ? "light" : "dark");
+
+  // ---------- form helpers ----------
+  function getUrls() {
+    return urlInput.value.split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
+  }
+
+  function updateCount() {
+    const n = getUrls().length;
+    $("urlCount").textContent = `${n} link${n === 1 ? "" : "s"}` + (n > MAX_URLS ? ` (max ${MAX_URLS} per job)` : "");
+  }
+
+  function fillQualities() {
+    qualitySelect.innerHTML = "";
+    for (const [value, label] of QUALITIES[selectedFormat]) {
+      const opt = document.createElement("option");
+      opt.value = value;
+      opt.textContent = label;
+      qualitySelect.appendChild(opt);
+    }
+    qualitySelect.value = DEFAULT_QUALITY[selectedFormat];
+  }
+
+  function setFormat(fmt) {
+    selectedFormat = fmt;
+    document.querySelectorAll("#formatGroup button").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.format === fmt);
+    });
+    fillQualities();
+  }
+
+  function showError(message) {
+    const el = $("formError");
+    el.textContent = message;
+    el.classList.remove("hidden");
+  }
+
+  function hideError() {
+    $("formError").classList.add("hidden");
+  }
+
+  // ---------- job creation ----------
+  async function startJob() {
+    hideError();
+    const urls = getUrls();
+    if (!urls.length) return showError("Paste at least one link first.");
+    if (urls.length > MAX_URLS) return showError(`Too many links — max ${MAX_URLS} per job.`);
+    const bad = urls.find((u) => !/^https?:\/\//i.test(u));
+    if (bad) return showError(`Not a valid http(s) link: ${bad}`);
+
+    startBtn.disabled = true;
+    startBtn.lastChild.textContent = " Starting…";
+    try {
+      const res = await fetch(`${API_BASE}/api/jobs`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          urls,
+          format: selectedFormat,
+          quality: qualitySelect.value,
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        const detail = typeof data.detail === "string" ? data.detail : `Server error (${res.status})`;
+        throw new Error(detail);
+      }
+      beginJob(data.job_id);
+    } catch (err) {
+      const msg = err && err.message ? err.message : "Could not reach the backend.";
+      showError(msg === "Failed to fetch" ? "Could not reach the backend. Is the server running?" : msg);
+    } finally {
+      startBtn.disabled = false;
+      startBtn.lastChild.textContent = " Start download";
+    }
+  }
+
+  // ---------- job polling ----------
+  function beginJob(jobId) {
+    stopPolling();
+    currentJobId = jobId;
+    pollFails = 0;
+    itemEls.clear();
+    $("items").innerHTML = "";
+    $("jobCard").classList.remove("hidden");
+    $("jobCard").scrollIntoView({ behavior: "smooth", block: "start" });
+    pollJob();
+    pollTimer = setInterval(pollJob, 800);
+  }
+
+  function stopPolling() {
+    if (pollTimer) clearInterval(pollTimer);
+    pollTimer = null;
+  }
+
+  async function pollJob() {
+    if (!currentJobId) return;
+    const jobId = currentJobId;
+    try {
+      const res = await fetch(`${API_BASE}/api/jobs/${jobId}`);
+      if (res.status === 404) {
+        stopPolling();
+        setJobMessage("This job expired or was not found.");
+        return;
+      }
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const job = await res.json();
+      pollFails = 0;
+      if (jobId !== currentJobId) return;
+      renderJob(job);
+      if (job.status === "done" || job.status === "error") stopPolling();
+    } catch (err) {
+      pollFails += 1;
+      if (pollFails >= 5) {
+        stopPolling();
+        setJobMessage("Lost connection to the backend.");
+      }
+    }
+  }
+
+  function setJobMessage(message) {
+    $("jobTitle").textContent = message;
+    $("jobBadge").textContent = "error";
+    $("jobBadge").className = "badge warn";
+  }
+
+  // ---------- rendering ----------
+  function renderJob(job) {
+    const finished = job.status === "done" || job.status === "error";
+    const failed = job.failed;
+
+    $("jobTitle").textContent = finished
+      ? job.done === 0
+        ? "Nothing was downloaded"
+        : failed
+          ? "Finished with some errors"
+          : "All done!"
+      : "Downloading…";
+
+    const badge = $("jobBadge");
+    badge.textContent = finished ? (failed ? "finished" : "done") : job.status === "queued" ? "queued" : "working";
+    badge.className = "badge " + (finished ? (failed ? "warn" : "done") : job.status);
+
+    const overall = job.total
+      ? job.items.reduce((sum, it) => sum + (it.status === "done" || it.status === "error" ? 100 : it.progress || 0), 0) / job.total
+      : 0;
+    $("overallBar").style.width = `${overall.toFixed(1)}%`;
+    $("overallText").textContent = `${job.done + job.failed} / ${job.total} processed` + (failed ? ` · ${failed} failed` : "");
+    $("overallPct").textContent = `${Math.round(overall)}%`;
+
+    renderItems(job);
+
+    const zipBtn = $("zipBtn");
+    if (job.zip_ready) {
+      zipBtn.href = `${API_BASE}/api/jobs/${job.job_id}/zip`;
+      zipBtn.classList.remove("hidden");
+    } else {
+      zipBtn.classList.add("hidden");
+    }
+  }
+
+  function renderItems(job) {
+    const wrap = $("items");
+    job.items.forEach((it, i) => {
+      let entry = itemEls.get(i);
+      if (!entry) {
+        const el = document.createElement("div");
+        el.className = "item";
+        el.innerHTML = `
+          <div class="item-top">
+            <span class="num"></span>
+            <span class="name"></span>
+            <span class="state"></span>
+          </div>
+          <div class="progress"><div class="bar"></div></div>
+          <div class="item-bottom">
+            <span class="item-error"></span>
+            <a class="dl hidden">Download file</a>
+          </div>`;
+        wrap.appendChild(el);
+        entry = {
+          el,
+          num: el.querySelector(".num"),
+          name: el.querySelector(".name"),
+          state: el.querySelector(".state"),
+          bar: el.querySelector(".bar"),
+          error: el.querySelector(".item-error"),
+          dl: el.querySelector(".dl"),
+        };
+        itemEls.set(i, entry);
+      }
+
+      entry.num.textContent = String(i + 1);
+      entry.name.textContent = it.title || it.url;
+      entry.name.title = it.url;
+
+      entry.state.textContent = it.status === "downloading"
+        ? `${Math.round(it.progress || 0)}%`
+        : STATUS_LABELS[it.status] || it.status;
+      entry.state.className = "state " + it.status;
+
+      const pct = it.status === "error" ? 100 : it.progress || 0;
+      entry.bar.style.width = `${pct}%`;
+      entry.bar.className = "bar" + (it.status === "done" ? " ok" : it.status === "error" ? " err" : "");
+
+      const hasError = it.status === "error";
+      entry.error.textContent = hasError ? it.error || "Download failed" : "";
+      entry.error.classList.toggle("hidden", !hasError);
+
+      if (it.status === "done" && it.index !== undefined) {
+        entry.dl.href = `${API_BASE}/api/jobs/${job.job_id}/files/${it.index}`;
+        entry.dl.classList.remove("hidden");
+      } else {
+        entry.dl.classList.add("hidden");
+      }
+    });
+  }
+
+  // ---------- wire up ----------
+  urlInput.addEventListener("input", updateCount);
+
+  document.querySelectorAll("#formatGroup button").forEach((btn) => {
+    btn.addEventListener("click", () => setFormat(btn.dataset.format));
+  });
+
+  startBtn.addEventListener("click", startJob);
+
+  $("pasteBtn").addEventListener("click", async () => {
+    hideError();
+    try {
+      const text = await navigator.clipboard.readText();
+      if (!text.trim()) return;
+      urlInput.value = (urlInput.value.trim() ? urlInput.value.trim() + "\n" : "") + text.trim();
+      updateCount();
+    } catch {
+      showError("Could not read the clipboard — click the box and press Ctrl+V instead.");
+    }
+  });
+
+  $("newBtn").addEventListener("click", () => {
+    stopPolling();
+    currentJobId = null;
+    itemEls.clear();
+    $("items").innerHTML = "";
+    $("jobCard").classList.add("hidden");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  // Ctrl+Enter inside the textarea starts the job
+  urlInput.addEventListener("keydown", (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key === "Enter") startJob();
+  });
+
+  // Ask the backend whether ffmpeg is available and warn if not
+  (async () => {
+    try {
+      const res = await fetch(`${API_BASE}/api/health`);
+      if (!res.ok) return;
+      const health = await res.json();
+      if (!health.ffmpeg) $("ffmpegWarn").classList.remove("hidden");
+    } catch {
+      /* backend not reachable yet; the error shows when starting a job */
+    }
+  })();
+
+  fillQualities();
+  updateCount();
+</script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+# Render Blueprint — deploys the secure LinkGrab backend (FastAPI + ffmpeg + yt-dlp).
+# Docs: https://render.com/docs/blueprint-spec
+#
+# ALLOWED_ORIGINS is asked for during setup: enter your Vercel URL
+# (for example https://linkgrab.vercel.app). For several origins, separate
+# them with commas and no spaces.
+services:
+  - type: web
+    name: linkgrab-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: ALLOWED_ORIGINS
+        sync: false
+      # Optional: allow Vercel preview URLs too, e.g. ^https://linkgrab-.*\.vercel\.app$
+      - key: ALLOWED_ORIGIN_REGEX
+        value: ""
+      - key: TRUST_PROXY
+        value: "1"
+      - key: RATE_LIMIT_JOBS
+        value: "5"
+      - key: RATE_LIMIT_WINDOW_SECONDS
+        value: "600"
+      - key: MAX_ACTIVE_JOBS_PER_IP
+        value: "2"
+      - key: MAX_ACTIVE_JOBS
+        value: "3"
+      - key: HOST
+        value: 0.0.0.0

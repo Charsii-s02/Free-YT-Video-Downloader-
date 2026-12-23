@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+
+# Replace https://linkgrab.example with your real domain before publishing
+# (the same placeholder is used in index.html and sitemap.xml).
+Sitemap: https://linkgrab.example/sitemap.xml
